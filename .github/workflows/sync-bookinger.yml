@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["bilder/**"]
 
 permissions:
   contents: write
@@ -36,14 +39,20 @@ jobs:
           fi
           rm -f ny.json
 
+      - name: Lag bildeliste og gjør nye bilder klare for nett
+        run: |
+          pip install --quiet pillow pillow-heif
+          python scripts/lag_bildeliste.py
+
       - name: Lagre endringer
         run: |
-          if git diff --quiet bookinger.json priser.json; then
+          git add -A bilder bilder.json
+          if git diff --cached --quiet && git diff --quiet bookinger.json priser.json; then
             echo "Ingen endringer."
             exit 0
           fi
           git config user.name "booking-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add bookinger.json priser.json
-          git commit -m "Oppdater ledighet og priser"
+          git commit -m "Oppdater ledighet, priser og bilder"
           git push
