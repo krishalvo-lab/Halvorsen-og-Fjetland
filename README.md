@@ -11,7 +11,10 @@ Statisk nettside for maskinutleie, publisert med GitHub Pages.
 
 ## Flere bilder av en maskin
 
-Hovedbildet er `bilder/<maskin>.jpg`. Ekstra bilder legges i en mappe med maskin-id-en:
+Enklest: admin → Innstillinger → **Bilder på nettsiden**. Last opp, sorter og slett per maskin.
+Bildene vises etter hovedbildet med en gang.
+
+Hovedbildet er `bilder/<maskin>.jpg`. Ekstra bilder kan også legges i en mappe med maskin-id-en:
 
 | Maskin | Mappe |
 |---|---|
@@ -25,8 +28,6 @@ Last opp på GitHub (åpne mappa → Add file → Upload files). Bildene vises s
 så kall dem gjerne `01.jpg`, `02.jpg` osv. Etter et par minutter har GitHub snudd, skalert ned
 (maks 1600 px), fjernet GPS-info og oppdatert `bilder.json`. Rett fra telefonen (også .heic) går fint.
 
-Admin kan overta dette: lager admin en `bilder.php` som svarer med samme format som `bilder.json`,
-bruker siden den først.
 
 ## Booking i kalenderen
 

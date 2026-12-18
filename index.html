@@ -525,19 +525,14 @@ MASKINER.forEach((m, i) => {
 });
 
 async function hentBilder() {
-  for (const url of ['https://admin.halvorsenogfjetland.no/bilder.php', 'bilder.json']) {
-    try {
-      const r = await fetch(url, { cache: 'no-store' });
-      if (!r.ok) continue;
-      const j = await r.json();
-      if (!j || typeof j !== 'object') continue;
-      MASKINER.forEach(m => {
-        const l = Array.isArray(j[m.id]) ? j[m.id].filter(trygg) : [];
-        if (l.length) { BILDER[m.id] = l; lagGalleri(m, galleriHoldere[m.id]); }
-      });
-      return;
-    } catch (e) {}
-  }
+  // Hovedbildet og ev. mappebilder fra repoet først, så bildene lastet opp i admin
+  const hent = (url) => fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const [repo, admin] = await Promise.all([hent('bilder.json'), hent('https://admin.halvorsenogfjetland.no/bilder.php')]);
+  const liste = (j, id) => (j && Array.isArray(j[id]) ? j[id].filter(trygg) : []);
+  MASKINER.forEach(m => {
+    const l = [...(liste(repo, m.id).length ? liste(repo, m.id) : BILDER[m.id]), ...liste(admin, m.id)];
+    if (l.join() !== BILDER[m.id].join()) { BILDER[m.id] = l; lagGalleri(m, galleriHoldere[m.id]); }
+  });
 }
 hentBilder();
 
