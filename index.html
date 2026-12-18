@@ -81,23 +81,39 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .chips li{border:1px solid #4A4F56;border-radius:3px;padding:10px 14px;font-size:15px}
 .tools p.note{margin:0;color:#C9CDD2;font-size:15px}
 
-/* calendar */
-.cal-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.cal-layout{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
-.cal-side{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:22px}
-.cal-side p{margin:0;font-size:17px;line-height:1.55;color:var(--body)}
-.mlist{display:flex;flex-direction:column;gap:8px}
-.mlist button{font:inherit;font-size:16px;text-align:left;min-height:48px;padding:10px 16px;border-radius:3px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.mlist button span{font-size:13px;color:var(--muted)}
+/* gallery */
+.gal{position:relative;background:var(--steel)}
+.gal img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;cursor:zoom-in}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(23,25,28,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gal-nav:hover{background:var(--ink)}
+.gal-prev{left:10px}.gal-next{right:10px}
+.gal-count{position:absolute;right:10px;bottom:10px;background:rgba(23,25,28,.78);color:#fff;font-size:13px;font-weight:600;padding:4px 9px;border-radius:3px;pointer-events:none}
+.lb{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(10,11,12,.94);color:#fff}
+.lb::backdrop{background:rgba(10,11,12,.94)}
+.lb-in{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 24px}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:3px}
+.lb p{margin:0;font-size:15px;color:#C9CDD2}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{background:rgba(255,255,255,.24)}
+.lb-close{top:12px;right:12px}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb-next{right:12px;top:50%;transform:translateY(-50%)}
+
+/* booking: kalender + skjema */
+.book{gap:40px}
+.book .head p{color:#C9CDD2}
+.book-layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.mlist{display:flex;flex-wrap:wrap;gap:8px}
+.mlist button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:6px 14px;border-radius:3px;border:1px solid #C9C4B9;background:#fff;color:var(--ink);cursor:pointer}
 .mlist button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground);font-weight:600}
-.mlist button[aria-pressed="true"] span{color:#C9CDD2}
 .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--body)}
 .legend span{display:flex;align-items:center;gap:8px}
 .sw{width:16px;height:16px;border-radius:2px;display:inline-block}
 .sw-free{border:1px solid #C9C4B9;background:#fff}
 .sw-busy{background:repeating-linear-gradient(135deg,#D9D5CC 0 4px,#E9E5DC 4px 8px)}
 .sw-sel{background:var(--yellow)}
-.cal{flex:1 1 520px;min-width:0;background:var(--ground);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.sw-range{background:#FBE7A6}
+.cal{flex:1 1 520px;min-width:0;color:var(--ink);background:var(--ground);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:18px}
 .cal-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cal-top p{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-stretch:112%;font-size:22px;text-transform:capitalize}
 .icon-btn{width:44px;height:44px;border-radius:3px;border:1px solid #C9C4B9;background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -108,10 +124,12 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .days button:disabled{cursor:default}
 .days button.past{border:0;background:transparent;color:#A9A59C;font-weight:400}
 .days button.busy{border:0;background:repeating-linear-gradient(135deg,#D9D5CC 0 4px,#E9E5DC 4px 8px);color:var(--muted);text-decoration:line-through;font-weight:400}
+.days button.range{background:#FBE7A6;border-color:#E8CF7A}
 .days button.sel{background:var(--yellow);border:2px solid var(--ink);font-weight:800}
 .cal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:18px;min-height:66px}
 .cal-foot p{margin:0;font-size:16px}
 .cal-foot .muted{color:var(--muted);font-size:15px}
+.cal-foot button{background:none;border:0;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer;color:var(--ink);padding:8px 0}
 
 /* prices */
 .prices{background:var(--sand)}
@@ -136,15 +154,13 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 
 /* contact */
 .contact{background:var(--ink);color:var(--ground)}
-.contact-layout{display:flex;flex-wrap:wrap;gap:64px;padding-top:104px;padding-bottom:104px}
-.contact-info{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.contact-info p.lead{color:#C9CDD2;max-width:420px;font-size:17px}
-.facts{display:flex;flex-direction:column;gap:16px;font-size:16px}
+.contact-info{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px;border-top:1px solid #33373D;padding-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:16px 40px;font-size:16px}
 .facts div{display:flex;flex-direction:column;gap:2px}
 .facts div[hidden]{display:none}
 .facts small{font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--yellow)}
 .facts a{color:var(--ground)}
-form{flex:1 1 460px;min-width:0;background:var(--steel);border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:18px}
+form{flex:1 1 400px;min-width:0;background:var(--steel);border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:18px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
 label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#C9CDD2}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ground);background:var(--ink);border:1px solid #4A4F56;border-radius:3px;padding:12px 14px;color-scheme:dark}
@@ -175,7 +191,6 @@ footer .left{display:flex;align-items:center;gap:12px}
  section[id]{scroll-margin-top:0}
  .hero{padding-top:48px;gap:44px}
  .block{padding-top:72px;padding-bottom:72px}
- .contact-layout{padding-top:72px;padding-bottom:72px}
  .cal{padding:16px}
  .days button{height:42px}
  .links{gap:6px 16px}
@@ -192,7 +207,7 @@ footer .left{display:flex;align-items:center;gap:12px}
 </a>
 <div class="links">
 <a href="#maskiner">Maskiner</a>
-<a id="nav-ledighet" href="#ledighet" hidden>Ledighet</a>
+<a href="#kontakt">Ledighet</a>
 <a href="#priser">Priser</a>
 <a href="#slik">Slik leier du</a>
 <a class="btn btn-dark" href="#kontakt">Send forespørsel</a>
@@ -253,33 +268,6 @@ footer .left{display:flex;align-items:center;gap:12px}
 </div>
 </section>
 
-<section id="ledighet" class="cal-sec" hidden>
-<div class="wrap block">
-<div class="cal-layout">
-<div class="cal-side">
-<h2 class="display">Ledige dager</h2>
-<p>Velg maskin og dato for å sende en leieforespørsel. Vi bekrefter leien når vi svarer deg.</p>
-<div class="mlist" id="mlist" role="group" aria-label="Velg maskin"></div>
-<div class="legend">
-<span><i class="sw sw-free"></i>Ledig</span>
-<span><i class="sw sw-busy"></i>Opptatt</span>
-<span><i class="sw sw-sel"></i>Valgt</span>
-</div>
-</div>
-<div class="cal">
-<div class="cal-top">
-<button class="icon-btn" id="prev" type="button" aria-label="Forrige måned"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-<p id="month" aria-live="polite"></p>
-<button class="icon-btn" id="next" type="button" aria-label="Neste måned"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-</div>
-<div class="dow" aria-hidden="true"><span>MAN</span><span>TIR</span><span>ONS</span><span>TOR</span><span>FRE</span><span>LØR</span><span>SØN</span></div>
-<div class="days" id="days"></div>
-<div class="cal-foot" id="calfoot"><p class="muted">Ingen dag valgt ennå.</p></div>
-</div>
-</div>
-</div>
-</section>
-
 <section id="priser" class="prices">
 <div class="wrap block">
 <h2 class="display">Priser</h2>
@@ -312,17 +300,29 @@ footer .left{display:flex;align-items:center;gap:12px}
 </section>
 
 <section id="kontakt" class="contact">
-<div class="wrap contact-layout">
-<div class="contact-info">
-<h2 class="display">Spør oss om leie</h2>
-<a class="btn btn-yellow mail-btn" href="mailto:post@halvorsenogfjetland.no?subject=Leieforesp%C3%B8rsel">post@halvorsenogfjetland.no</a>
-<div class="facts">
-<div id="row-phone" hidden><small>TELEFON</small><span id="c-phone"></span></div>
-<div><small>HENTESTED</small><span><a href="https://www.google.com/maps/search/?api=1&query=Bj%C3%B8rn%C3%A5svegen+8%2C+5542+Karmsund" target="_blank" rel="noopener">Bjørnåsvegen 8, 5542 Karmsund</a></span></div>
+<div class="wrap block book">
+<div class="head">
+<h2 class="display">Ledighet og forespørsel</h2>
+<p>Velg maskin og klikk første og siste dag du vil leie. Datoene fylles inn i skjemaet. Vi bekrefter leien når vi svarer.</p>
 </div>
+<div class="book-layout">
+<div class="cal">
+<div class="mlist" id="mlist" role="group" aria-label="Velg maskin"></div>
+<div class="cal-top">
+<button class="icon-btn" id="prev" type="button" aria-label="Forrige måned"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<p id="month" aria-live="polite"></p>
+<button class="icon-btn" id="next" type="button" aria-label="Neste måned"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div class="dow" aria-hidden="true"><span>MAN</span><span>TIR</span><span>ONS</span><span>TOR</span><span>FRE</span><span>LØR</span><span>SØN</span></div>
+<div class="days" id="days"></div>
+<div class="legend">
+<span><i class="sw sw-free"></i>Ledig</span>
+<span><i class="sw sw-busy"></i>Opptatt</span>
+<span><i class="sw sw-sel"></i>Valgt</span>
+</div>
+<div class="cal-foot" id="calfoot"></div>
 </div>
 <form id="form" novalidate>
-<p class="form-intro">Velg maskin og legg inn ønsket leieperiode hvis du vet når du trenger den.</p>
 <p class="status" id="status" role="status" hidden></p>
 <div class="row">
 <label>Navn<input type="text" name="navn" autocomplete="name" required></label>
@@ -340,6 +340,14 @@ footer .left{display:flex;align-items:center;gap:12px}
 <button class="btn btn-yellow" type="submit" id="f-send">Send forespørsel</button>
 <p class="form-note">Vi bruker opplysningene til å svare deg og avtale leie. Les <a href="#personvern">personvernerklæringen</a>.</p>
 </form>
+</div>
+<div class="contact-info">
+<a class="btn btn-yellow mail-btn" href="mailto:post@halvorsenogfjetland.no?subject=Leieforesp%C3%B8rsel">post@halvorsenogfjetland.no</a>
+<div class="facts">
+<div id="row-phone" hidden><small>TELEFON</small><span id="c-phone"></span></div>
+<div><small>HENTESTED</small><span><a href="https://www.google.com/maps/search/?api=1&query=Bj%C3%B8rn%C3%A5svegen+8%2C+5542+Karmsund" target="_blank" rel="noopener">Bjørnåsvegen 8, 5542 Karmsund</a></span></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -363,6 +371,16 @@ footer .left{display:flex;align-items:center;gap:12px}
 </section>
 
 </main>
+
+<dialog class="lb" id="lb" aria-label="Bilder">
+<div class="lb-in">
+<img id="lb-img" alt="">
+<p id="lb-txt"></p>
+<button class="lb-close" id="lb-close" type="button" aria-label="Lukk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button class="lb-prev" id="lb-prev" type="button" aria-label="Forrige bilde"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="lb-next" id="lb-next" type="button" aria-label="Neste bilde"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</dialog>
 
 <footer>
 <div class="wrap">
@@ -413,12 +431,11 @@ const now = new Date();
 const dagensDato = iso(now);
 const utleieAapen = UTLEIE_START !== null && dagensDato >= UTLEIE_START;
 const tidligsteLeiedato = UTLEIE_START && UTLEIE_START > dagensDato ? UTLEIE_START : dagensDato;
-const state = { m: 0, y: now.getFullYear(), mo: now.getMonth(), sel: null };
+const state = { m: 0, y: now.getFullYear(), mo: now.getMonth(), fra: null, til: null };
+if (tidligsteLeiedato > dagensDato) { const t = parseIso(tidligsteLeiedato); state.y = t.getFullYear(); state.mo = t.getMonth(); }
 
 if (utleieAapen) {
   $('#oppstart').hidden = true;
-  $('#nav-ledighet').hidden = false;
-  $('#ledighet').hidden = false;
 } else if (UTLEIE_START) {
   const startdato = parseIso(UTLEIE_START).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
   $('#oppstart-tittel').textContent = 'Utleien åpner ' + startdato + '.';
@@ -428,32 +445,101 @@ if (utleieAapen) {
 // Kontaktinfo
 if (KONTAKT.telefon) { $('#c-phone').innerHTML = '<a href="tel:' + KONTAKT.telefon.replace(/\s/g, '') + '">' + KONTAKT.telefon + '</a>'; $('#row-phone').hidden = false; }
 
+// Bilder: admin (bilder.php) først, så bilder.json (lages av GitHub), ellers hovedbildet
+const BILDER = {};
+MASKINER.forEach(m => { BILDER[m.id] = m.bilde ? ['bilder/' + m.id + '.jpg'] : []; });
+const trygg = (u) => typeof u === 'string' && (/^https:\/\//.test(u) || /^bilder\/[\w\-\/.]+$/.test(u));
+
+const ikon = (d) => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+function lagGalleri(m, holder) {
+  const liste = BILDER[m.id];
+  holder.innerHTML = '';
+  if (!liste.length) { holder.className = 'ph'; holder.textContent = 'Bilde kommer'; return; }
+  holder.className = 'gal';
+  let i = 0;
+  const img = document.createElement('img');
+  img.width = 800; img.height = 800; img.loading = 'lazy';
+  const tell = document.createElement('span');
+  tell.className = 'gal-count';
+  const vis = () => { img.src = liste[i]; img.alt = m.navn + (liste.length > 1 ? ', bilde ' + (i + 1) + ' av ' + liste.length : ''); tell.textContent = (i + 1) + ' / ' + liste.length; };
+  img.addEventListener('click', () => aapneLb(m, i));
+  holder.appendChild(img);
+  if (liste.length > 1) {
+    [['gal-prev', 'Forrige bilde', 'M15 6l-6 6 6 6', -1], ['gal-next', 'Neste bilde', 'M9 6l6 6-6 6', 1]].forEach(([k, txt, d, steg]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'gal-nav ' + k; b.setAttribute('aria-label', txt); b.innerHTML = ikon(d);
+      b.addEventListener('click', () => { i = (i + steg + liste.length) % liste.length; vis(); });
+      holder.appendChild(b);
+    });
+    holder.appendChild(tell);
+  }
+  vis();
+}
+
+// Lysboks
+const lb = $('#lb'), lbState = { m: null, i: 0 };
+function lbVis() {
+  const liste = BILDER[lbState.m.id];
+  $('#lb-img').src = liste[lbState.i];
+  $('#lb-img').alt = lbState.m.navn;
+  $('#lb-txt').textContent = lbState.m.navn + (liste.length > 1 ? ' · ' + (lbState.i + 1) + ' / ' + liste.length : '');
+  $('#lb-prev').hidden = $('#lb-next').hidden = liste.length < 2;
+}
+function lbSteg(n) { const l = BILDER[lbState.m.id].length; lbState.i = (lbState.i + n + l) % l; lbVis(); }
+function aapneLb(m, i) { lbState.m = m; lbState.i = i; lbVis(); lb.showModal(); }
+$('#lb-close').addEventListener('click', () => lb.close());
+$('#lb-prev').addEventListener('click', () => lbSteg(-1));
+$('#lb-next').addEventListener('click', () => lbSteg(1));
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-in')) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lbSteg(-1); if (e.key === 'ArrowRight') lbSteg(1); });
+let sveipX = null;
+lb.addEventListener('touchstart', e => { sveipX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (sveipX == null) return;
+  const dx = e.changedTouches[0].clientX - sveipX; sveipX = null;
+  if (Math.abs(dx) > 40) lbSteg(dx < 0 ? 1 : -1);
+});
+
 // Maskinkort
 const grid = $('#machine-grid');
+const galleriHoldere = {};
 MASKINER.forEach((m, i) => {
   const el = document.createElement('article');
   el.className = 'card';
   el.innerHTML =
-    (m.bilde ? '<img class="ph-img" src="bilder/' + m.id + '.jpg" width="800" alt="' + m.navn + '" loading="lazy">' : '<div class="ph">Bilde kommer</div>') +
+    '<div></div>' +
     '<div class="card-body">' +
     '<p class="model">' + m.modell + '</p>' +
     '<h3>' + m.navn + '</h3>' +
     '<p class="desc">' + m.tekst + '</p>' +
     '<ul class="specs">' + m.specs.map(s => '<li>' + s[0] + ': <b>' + s[1] + '</b></li>').join('') + '</ul>' +
-    '<div class="card-actions"><p class="price" data-pris="' + m.id + '"></p><button type="button">' + (utleieAapen ? 'Se ledighet' : 'Send forespørsel') + '</button></div>' +
+    '<div class="card-actions"><p class="price" data-pris="' + m.id + '"></p><button type="button">Se ledighet</button></div>' +
     '</div>';
-  el.querySelector('button').addEventListener('click', () => {
-    if (!utleieAapen) {
-      $('#f-maskin').value = m.navn;
-      $('#kontakt').scrollIntoView({ behavior: 'smooth' });
-      $('#f-maskin').focus({ preventScroll: true });
-      return;
-    }
-    state.m = i; state.sel = null; render();
-    $('#ledighet').scrollIntoView({ behavior: 'smooth' });
+  galleriHoldere[m.id] = el.firstChild;
+  lagGalleri(m, el.firstChild);
+  el.querySelector('.card-actions button').addEventListener('click', () => {
+    velgMaskin(i);
+    $('#kontakt').scrollIntoView({ behavior: 'smooth' });
   });
   grid.appendChild(el);
 });
+
+async function hentBilder() {
+  for (const url of ['https://admin.halvorsenogfjetland.no/bilder.php', 'bilder.json']) {
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (!j || typeof j !== 'object') continue;
+      MASKINER.forEach(m => {
+        const l = Array.isArray(j[m.id]) ? j[m.id].filter(trygg) : [];
+        if (l.length) { BILDER[m.id] = l; lagGalleri(m, galleriHoldere[m.id]); }
+      });
+      return;
+    } catch (e) {}
+  }
+}
+hentBilder();
 
 // Veiledende priser fra prislista i admin; priser.json (oppdateres av GitHub hvert 30. min) er reserve
 const kr = (v) => Math.round(v).toLocaleString('nb-NO') + ' kr';
@@ -503,83 +589,126 @@ $('#f-dato').addEventListener('change', e => {
   if (til.value && til.value < til.min) til.value = '';
 });
 
-// Kalender
+// Kalender – velg maskin og periode; datoene fylles inn i skjemaet
 function isBusy(mId, key) { return (bookinger[mId] || []).includes(key); }
+function nesteDag(key) { const d = parseIso(key); d.setDate(d.getDate() + 1); return iso(d); }
+function ledigPeriode(mId, fra, til) {
+  for (let k = fra; k <= til; k = nesteDag(k)) if (isBusy(mId, k)) return false;
+  return true;
+}
+function antallDager(fra, til) { return Math.round((parseIso(til) - parseIso(fra)) / 864e5) + 1; }
+
+function oppdaterSkjema() {
+  $('#f-dato').value = state.fra || '';
+  $('#f-til').value = state.til || '';
+  $('#f-til').min = state.fra || tidligsteLeiedato;
+}
+function sjekkValg() {
+  const mId = MASKINER[state.m].id;
+  if (state.fra && (state.fra < tidligsteLeiedato || !ledigPeriode(mId, state.fra, state.til || state.fra))) { state.fra = state.til = null; oppdaterSkjema(); }
+}
+function velgMaskin(i) {
+  state.m = i;
+  fm.value = MASKINER[i].navn;
+  sjekkValg();
+  render();
+}
+function klikkDag(key) {
+  const mId = MASKINER[state.m].id;
+  if (!state.fra || state.til || key < state.fra) { state.fra = key; state.til = null; }
+  else if (key === state.fra) { state.til = null; }
+  else if (ledigPeriode(mId, state.fra, key)) { state.til = key; }
+  else { state.fra = key; state.til = null; }
+  oppdaterSkjema();
+  render();
+}
 
 function render() {
-  // maskinliste
   const ml = $('#mlist');
   ml.innerHTML = '';
   MASKINER.forEach((m, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-pressed', i === state.m ? 'true' : 'false');
-    b.innerHTML = m.navn + '<span>' + m.modell.replace('VOTE ', '') + '</span>';
-    b.addEventListener('click', () => { state.m = i; state.sel = null; render(); });
+    b.textContent = m.navn;
+    b.addEventListener('click', () => velgMaskin(i));
     ml.appendChild(b);
   });
 
   const first = new Date(state.y, state.mo, 1);
   const days = new Date(state.y, state.mo + 1, 0).getDate();
   const offset = (first.getDay() + 6) % 7;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
   const monthName = first.toLocaleDateString('nb-NO', { month: 'long' });
   $('#month').textContent = first.toLocaleDateString('nb-NO', { month: 'long', year: 'numeric' });
   $('#prev').disabled = state.y < now.getFullYear() || (state.y === now.getFullYear() && state.mo <= now.getMonth());
 
   const mId = MASKINER[state.m].id;
+  const slutt = state.til || state.fra;
   const box = $('#days');
   box.innerHTML = '';
   for (let i = 0; i < offset; i++) box.appendChild(document.createElement('span'));
   for (let d = 1; d <= days; d++) {
-    const date = new Date(state.y, state.mo, d);
-    const key = iso(date);
+    const key = iso(new Date(state.y, state.mo, d));
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = d;
-    if (date < today) { b.className = 'past'; b.disabled = true; b.setAttribute('aria-label', d + '. ' + monthName + ', passert'); }
+    if (key < tidligsteLeiedato) { b.className = 'past'; b.disabled = true; b.setAttribute('aria-label', d + '. ' + monthName + ', ikke tilgjengelig'); }
     else if (isBusy(mId, key)) { b.className = 'busy'; b.disabled = true; b.setAttribute('aria-label', d + '. ' + monthName + ', opptatt'); }
     else {
-      const sel = state.sel === key;
-      if (sel) { b.className = 'sel'; b.setAttribute('aria-pressed', 'true'); }
+      if (key === state.fra || key === state.til) { b.className = 'sel'; b.setAttribute('aria-pressed', 'true'); }
+      else if (state.fra && key > state.fra && key < slutt) { b.className = 'range'; b.setAttribute('aria-pressed', 'true'); }
       b.setAttribute('aria-label', d + '. ' + monthName + ', ledig');
-      b.addEventListener('click', () => { state.sel = key; render(); });
+      b.addEventListener('click', () => klikkDag(key));
     }
     box.appendChild(b);
   }
 
   const foot = $('#calfoot');
-  if (state.sel) {
-    const label = parseIso(state.sel).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'long' });
-    foot.innerHTML = '<p><strong>' + MASKINER[state.m].navn + '</strong> · ' + label + '</p>';
-    const a = document.createElement('a');
-    a.className = 'btn btn-dark'; a.textContent = 'Send forespørsel på e-post';
-    a.href = 'mailto:' + KONTAKT.epost + '?subject=' + encodeURIComponent('Leieforespørsel – ' + MASKINER[state.m].navn + ', ' + label) +
-      '&body=' + encodeURIComponent('Hei!\n\nJeg vil gjerne leie ' + MASKINER[state.m].navn + ' ' + label + '.\n\nHva skal gjøres:\n\nNavn:\nTelefon:\nHenting eller levering (adresse):\n');
-    foot.appendChild(a);
+  if (state.fra) {
+    const fmt = (k) => parseIso(k).toLocaleDateString('nb-NO', { weekday: 'short', day: 'numeric', month: 'short' });
+    const n = antallDager(state.fra, slutt);
+    foot.innerHTML = '';
+    const p = document.createElement('p');
+    p.innerHTML = '<strong></strong> · ' + fmt(state.fra) + (state.til ? ' – ' + fmt(state.til) : '') + ' (' + n + (n === 1 ? ' dag' : ' dager') + ')';
+    p.querySelector('strong').textContent = MASKINER[state.m].navn;
+    const nb = document.createElement('button');
+    nb.type = 'button'; nb.textContent = 'Nullstill';
+    nb.addEventListener('click', () => { state.fra = state.til = null; oppdaterSkjema(); render(); });
+    foot.append(p, nb);
   } else {
-    foot.innerHTML = '<p class="muted">Ingen dag valgt ennå.</p>';
+    foot.innerHTML = '<p class="muted">Klikk første og siste dag du vil leie.</p>';
   }
 }
 
 $('#prev').addEventListener('click', () => { state.mo--; if (state.mo < 0) { state.mo = 11; state.y--; } render(); });
 $('#next').addEventListener('click', () => { state.mo++; if (state.mo > 11) { state.mo = 0; state.y++; } render(); });
 
+// Skjema → kalender
+fm.addEventListener('change', () => {
+  const i = MASKINER.findIndex(m => m.navn === fm.value);
+  if (i >= 0) { state.m = i; sjekkValg(); render(); }
+});
+function datoFraSkjema() {
+  const fra = $('#f-dato').value || null, til = $('#f-til').value || null;
+  state.fra = fra; state.til = fra && til && til > fra ? til : null;
+  if (fra) { const d = parseIso(fra); state.y = d.getFullYear(); state.mo = d.getMonth(); }
+  render();
+}
+$('#f-dato').addEventListener('change', datoFraSkjema);
+$('#f-til').addEventListener('change', datoFraSkjema);
+
 // Ledighet i sanntid fra admin-siden; bookinger.json (oppdateres av GitHub hvert 30. min) er reserve
 async function hentLedighet() {
   for (const url of ['https://admin.halvorsenogfjetland.no/ledighet.php', 'bookinger.json']) {
     try {
       const r = await fetch(url, { cache: 'no-store' });
-      if (r.ok) { const j = await r.json(); if (j && typeof j === 'object' && Object.keys(j).length) { bookinger = j; render(); return; } }
+      if (r.ok) { const j = await r.json(); if (j && typeof j === 'object' && Object.keys(j).length) { bookinger = j; sjekkValg(); render(); return; } }
     } catch (e) {}
   }
-  render();
 }
-if (utleieAapen) {
-  hentLedighet();
-  setInterval(hentLedighet, 60000);
-  render();
-}
+render();
+hentLedighet();
+setInterval(hentLedighet, 60000);
 
 // Skjema – sendes til webhotellet, som videresender til post@
 const SKJEMA_URL = 'https://admin.halvorsenogfjetland.no/kontakt.php';
@@ -601,7 +730,7 @@ $('#form').addEventListener('submit', async (e) => {
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.feil || 'feil');
     form.reset();
-    $('#f-til').min = tidligsteLeiedato;
+    state.fra = state.til = null; oppdaterSkjema(); render();
     $('#f-ts').value = Date.now();
     st.textContent = 'Takk! Forespørselen er sendt. Vi tar kontakt så snart vi kan.';
   } catch (err) {

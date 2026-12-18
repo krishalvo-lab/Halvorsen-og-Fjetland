@@ -9,6 +9,25 @@ Statisk nettside for maskinutleie, publisert med GitHub Pages.
 - **Opptatte dager** hentes automatisk fra Google-kalenderen «H&F booking» hvert 30. minutt
   (se under). `bookinger.json` skal ikke redigeres for hånd.
 
+## Flere bilder av en maskin
+
+Hovedbildet er `bilder/<maskin>.jpg`. Ekstra bilder legges i en mappe med maskin-id-en:
+
+| Maskin | Mappe |
+|---|---|
+| Minigraver 1,8 t | `bilder/vtw18/` |
+| Minigraver 2,5 t | `bilder/vtw25/` |
+| Minilaster 4WD | `bilder/vth480z/` |
+| Beltedumper | `bilder/vtys50a/` |
+| RC beitepusser | `bilder/vtgc500/` |
+
+Last opp på GitHub (åpne mappa → Add file → Upload files). Bildene vises sortert på filnavn,
+så kall dem gjerne `01.jpg`, `02.jpg` osv. Etter et par minutter har GitHub snudd, skalert ned
+(maks 1600 px), fjernet GPS-info og oppdatert `bilder.json`. Rett fra telefonen (også .heic) går fint.
+
+Admin kan overta dette: lager admin en `bilder.php` som svarer med samme format som `bilder.json`,
+bruker siden den først.
+
 ## Booking i kalenderen
 
 Legg bookingen inn i «H&F booking» med maskinen i tittelen, f.eks.:
