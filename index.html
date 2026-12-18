@@ -107,10 +107,12 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .utstyr{border:1px solid #4A4F56;border-radius:3px;padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:8px}
 .utstyr[hidden]{display:none}
 .utstyr legend{padding:0 6px;font-size:14px;font-weight:500;color:#C9CDD2}
-.utstyr label{flex-direction:row;align-items:center;gap:10px;color:var(--ground);font-size:15px}
-.utstyr label input{width:20px;height:20px;padding:0;accent-color:var(--yellow)}
+.utstyr label{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:12px;color:var(--ground);font-size:15px;padding:6px 0;border-top:1px solid #33373C}
+.utstyr label input{width:20px;height:20px;margin:0;padding:0;accent-color:var(--yellow)}
+.utstyr label span{color:#C9CDD2;font-size:14px;text-align:right;white-space:nowrap}
 .utstyr label.av{opacity:.5}
-.utstyr p{margin:0;font-size:14px;color:#C9CDD2}
+.utstyr h4{margin:6px 0 0;font-size:12px;letter-spacing:.15em;font-weight:700;color:#C9CDD2}
+.utstyr p{margin:0;font-size:15px;line-height:1.5;color:var(--ground)}
 .lb{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(10,11,12,.94);color:#fff}
 .lb::backdrop{background:rgba(10,11,12,.94)}
 .lb-in{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 24px}
@@ -275,17 +277,18 @@ footer .left{display:flex;align-items:center;gap:12px}
 <div class="wrap block">
 <h2 class="display" id="redskap-tittel">Redskap</h2>
 <ul class="chips">
-<li>Graveskuffe 20 cm</li>
-<li>Standardskuffe 60 cm</li>
+<li>Grøfteskuffe 20 cm</li>
+<li>Graveskuffe 60 cm</li>
 <li>Tiltskuffe 80 cm</li>
-<li>Planeringsskuffe 100 cm</li>
+<li>Pusseskuffe 100 cm</li>
 <li>Sorteringsskuffe 80 cm</li>
 <li>Hydraulisk hurtigkobling</li>
-<li>Hydraulisk tommel</li>
-<li>Rivetann</li>
-<li>Hydraulisk hammer</li>
+<li>Tommel</li>
+<li>Rippertann</li>
+<li>Pigghammer</li>
 <li>Pallegaffel</li>
 <li>Snøfreser</li>
+<li>Maskinhenger</li>
 </ul>
 <p class="note">Trykk på en maskin for å se hva som følger med, hva som koster ekstra og når den er ledig.</p>
 </div>
@@ -630,19 +633,21 @@ function utstyrOpptatt(id) {
   return false;
 }
 function visUtstyr() {
-  const fs = $('#f-utstyr'), u = utstyrFor(MASKINER[state.m].id);
+  const mi = MASKINER.findIndex(m => m.navn === fm.value);
+  const fs = $('#f-utstyr'), u = mi < 0 ? [] : utstyrFor(MASKINER[mi].id);
   const huket = new Set([...fs.querySelectorAll('input:checked')].map(c => c.value));
   const valg = u.filter(r => !r.med || r.sporet), fast = u.filter(r => r.med && !r.sporet);
   fs.hidden = !u.length;
   if (!u.length) { fs.innerHTML = ''; return; }
+  const rad = (r) => {
+    const opptatt = r.sporet && utstyrOpptatt(r.id);
+    const hoyre = opptatt ? 'opptatt de dagene' : (r.med ? 'gratis når ledig' : (r.dogn == null ? 'pris på forespørsel' : kr(r.dogn) + '/dag'));
+    return '<label' + (opptatt ? ' class="av"' : '') + '><input type="checkbox" name="utstyr[]" value="' + esc(r.id) + '"' +
+      (opptatt ? ' disabled' : (huket.has(r.id) ? ' checked' : '')) + '><b data-navn style="font-weight:500">' + esc(r.navn) + '</b><span>' + hoyre + '</span></label>';
+  };
   fs.innerHTML = '<legend>Utstyr</legend>' +
-    (fast.length ? '<p>Følger med: ' + fast.map(r => esc(r.navn)).join(', ') + '</p>' : '') +
-    valg.map(r => {
-      const opptatt = r.sporet && utstyrOpptatt(r.id);
-      const tekst = esc(r.navn) + ' – ' + (r.med ? 'følger med når ledig' : (r.dogn == null ? 'pris på forespørsel' : kr(r.dogn) + '/dag')) + (opptatt ? ' (opptatt de dagene)' : '');
-      return '<label' + (opptatt ? ' class="av"' : '') + '><input type="checkbox" name="utstyr[]" value="' + esc(r.id) + '"' +
-        (opptatt ? ' disabled' : (huket.has(r.id) ? ' checked' : '')) + '>' + tekst + '</label>';
-    }).join('');
+    (fast.length ? '<h4>FØLGER MED</h4><p>' + fast.map(r => esc(r.navn)).join(' · ') + '</p>' : '') +
+    (valg.length ? '<h4>KRYSS AV FOR DET DU TRENGER</h4>' + valg.map(rad).join('') : '');
 }
 
 // Skjema: maskinvalg
@@ -760,7 +765,7 @@ $('#next').addEventListener('click', () => { state.mo++; if (state.mo > 11) { st
 // Skjema → kalender
 fm.addEventListener('change', () => {
   const i = MASKINER.findIndex(m => m.navn === fm.value);
-  if (i >= 0) { state.m = i; sjekkValg(); render(); }
+  if (i >= 0) { state.m = i; sjekkValg(); render(); } else visUtstyr();
 });
 function datoFraSkjema() {
   const fra = $('#f-dato').value || null, til = $('#f-til').value || null;
@@ -810,7 +815,7 @@ $('#form').addEventListener('submit', async (e) => {
   } catch (err) {
     // Reserve: åpne e-postprogrammet med forespørselen ferdig utfylt
     const body = 'Navn: ' + f.get('navn') + '\nTelefon: ' + (f.get('telefon') || '') + '\nE-post: ' + (f.get('epost') || '') +
-      '\nMaskin: ' + f.get('maskin') + '\nUtstyr: ' + ([...document.querySelectorAll('#f-utstyr input:checked')].map(c => c.parentNode.textContent.split(' – ')[0]).join(', ') || '–') + '\nØnsket dato: ' + (f.get('dato') || 'ikke valgt') + (f.get('til') ? ' – ' + f.get('til') : '') + '\n\n' + (f.get('melding') || '');
+      '\nMaskin: ' + f.get('maskin') + '\nUtstyr: ' + ([...document.querySelectorAll('#f-utstyr input:checked')].map(c => c.parentNode.querySelector('[data-navn]').textContent).join(', ') || '–') + '\nØnsket dato: ' + (f.get('dato') || 'ikke valgt') + (f.get('til') ? ' – ' + f.get('til') : '') + '\n\n' + (f.get('melding') || '');
     location.href = 'mailto:' + KONTAKT.epost + '?subject=' + encodeURIComponent('Leieforespørsel – ' + f.get('maskin')) + '&body=' + encodeURIComponent(body);
     st.textContent = (err.message && err.message !== 'feil' && err.message !== 'Failed to fetch' ? err.message + ' ' : '') + 'Vi åpnet e-postprogrammet ditt med forespørselen – trykk Send der.';
   }
