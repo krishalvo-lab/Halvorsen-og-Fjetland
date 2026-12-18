@@ -2,24 +2,24 @@
  "levering": null,
  "maskiner": {
   "vtgc500": {
-   "dogn": null,
-   "helg": null
+   "dogn": 800,
+   "helg": 1600
   },
   "vth480z": {
-   "dogn": null,
-   "helg": null
+   "dogn": 1000,
+   "helg": 2000
   },
   "vtw18": {
-   "dogn": null,
-   "helg": null
+   "dogn": 1250,
+   "helg": 2500
   },
   "vtw25": {
-   "dogn": null,
-   "helg": null
+   "dogn": 1800,
+   "helg": 3600
   },
   "vtys50a": {
-   "dogn": null,
-   "helg": null
+   "dogn": 800,
+   "helg": 1600
   }
  },
  "mva_inkl": true
