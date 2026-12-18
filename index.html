@@ -88,6 +88,29 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .gal-nav:hover{background:var(--ink)}
 .gal-prev{left:10px}.gal-next{right:10px}
 .gal-count{position:absolute;right:10px;bottom:10px;background:rgba(23,25,28,.78);color:#fff;font-size:13px;font-weight:600;padding:4px 9px;border-radius:3px;pointer-events:none}
+.md{border:0;border-radius:4px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--ground);color:var(--body)}
+.md::backdrop{background:rgba(10,11,12,.7)}
+.md-in{position:relative;padding:28px 24px 24px;display:flex;flex-direction:column;gap:18px}
+.md h3{margin:0;font-family:Archivo,sans-serif;font-size:24px;color:var(--ink)}
+.md h4{margin:0 0 6px;font-size:13px;letter-spacing:.18em;font-weight:700;color:var(--muted)}
+.md .model{margin:0;font-size:13px;color:var(--muted)}
+.md-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.md-pris{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.md-pris div{background:#fff;border-radius:3px;padding:10px 12px}
+.md-pris small{display:block;font-size:12px;letter-spacing:.15em;font-weight:700;color:var(--muted)}
+.md-pris b{font-family:Archivo,sans-serif;font-size:18px;color:var(--ink)}
+.md-pris b.ask{font-family:inherit;font-weight:400;font-size:14px;color:var(--muted)}
+.md ul{list-style:none;margin:0;padding:0}
+.md li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.md li span{color:var(--muted);white-space:nowrap}
+.md .fine{margin:0;font-size:13px;color:var(--muted)}
+.utstyr{border:1px solid #4A4F56;border-radius:3px;padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:8px}
+.utstyr[hidden]{display:none}
+.utstyr legend{padding:0 6px;font-size:14px;font-weight:500;color:#C9CDD2}
+.utstyr label{flex-direction:row;align-items:center;gap:10px;color:var(--ground);font-size:15px}
+.utstyr label input{width:20px;height:20px;padding:0;accent-color:var(--yellow)}
+.utstyr label.av{opacity:.5}
+.utstyr p{margin:0;font-size:14px;color:#C9CDD2}
 .lb{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(10,11,12,.94);color:#fff}
 .lb::backdrop{background:rgba(10,11,12,.94)}
 .lb-in{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 24px}
@@ -264,7 +287,7 @@ footer .left{display:flex;align-items:center;gap:12px}
 <li>Pallegaffel</li>
 <li>Snøfreser</li>
 </ul>
-<p class="note">Gravemaskinene leveres med hurtigkobling og skuffer.</p>
+<p class="note">Trykk på en maskin for å se hva som følger med, hva som koster ekstra og når den er ledig.</p>
 </div>
 </section>
 
@@ -272,7 +295,7 @@ footer .left{display:flex;align-items:center;gap:12px}
 <div class="wrap block">
 <h2 class="display">Priser</h2>
 <table class="ptable" id="pwrap" hidden>
-<thead><tr><th scope="col">MASKIN</th><th scope="col">DAG</th><th scope="col">HELG</th></tr></thead>
+<thead><tr><th scope="col">MASKIN</th><th scope="col">DAG</th><th scope="col">HELG</th><th scope="col">UKE</th></tr></thead>
 <tbody id="ptable"></tbody>
 </table>
 <p class="pnote"><span id="p-veil"></span> <a href="#kontakt">Ta kontakt</a>, så får du en pris.</p>
@@ -336,6 +359,7 @@ footer .left{display:flex;align-items:center;gap:12px}
 <label>Ønsket fra dato<input type="date" name="dato" id="f-dato"></label>
 <label>Ønsket til dato <span style="font-weight:400;opacity:.65">(valgfritt)</span><input type="date" name="til" id="f-til"></label>
 </div>
+<fieldset class="utstyr" id="f-utstyr" hidden></fieldset>
 <label>Hva skal gjøres?<textarea name="melding" rows="4"></textarea></label>
 <button class="btn btn-yellow" type="submit" id="f-send">Send forespørsel</button>
 <p class="form-note">Vi bruker opplysningene til å svare deg og avtale leie. Les <a href="#personvern">personvernerklæringen</a>.</p>
@@ -371,6 +395,18 @@ footer .left{display:flex;align-items:center;gap:12px}
 </section>
 
 </main>
+
+<dialog class="md" id="md" aria-labelledby="md-tittel">
+<div class="md-in">
+<button class="md-close" id="md-close" type="button" aria-label="Lukk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div><p class="model" id="md-modell"></p><h3 id="md-tittel"></h3></div>
+<div class="md-pris" id="md-pris"></div>
+<div id="md-med"></div>
+<div id="md-ekstra"></div>
+<p class="fine" id="md-fine"></p>
+<button class="btn btn-yellow" type="button" id="md-velg">Velg datoer og send forespørsel</button>
+</div>
+</dialog>
 
 <dialog class="lb" id="lb" aria-label="Bilder">
 <div class="lb-in">
@@ -513,14 +549,11 @@ MASKINER.forEach((m, i) => {
     '<h3>' + m.navn + '</h3>' +
     '<p class="desc">' + m.tekst + '</p>' +
     '<ul class="specs">' + m.specs.map(s => '<li>' + s[0] + ': <b>' + s[1] + '</b></li>').join('') + '</ul>' +
-    '<div class="card-actions"><p class="price" data-pris="' + m.id + '"></p><button type="button">Se ledighet</button></div>' +
+    '<div class="card-actions"><p class="price" data-pris="' + m.id + '"></p><button type="button">Priser, utstyr og ledighet</button></div>' +
     '</div>';
   galleriHoldere[m.id] = el.firstChild;
   lagGalleri(m, el.firstChild);
-  el.querySelector('.card-actions button').addEventListener('click', () => {
-    velgMaskin(i);
-    $('#kontakt').scrollIntoView({ behavior: 'smooth' });
-  });
+  el.querySelector('.card-actions button').addEventListener('click', () => visMaskin(i));
   grid.appendChild(el);
 });
 
@@ -538,18 +571,20 @@ hentBilder();
 
 // Veiledende priser fra prislista i admin; priser.json (oppdateres av GitHub hvert 30. min) er reserve
 const kr = (v) => Math.round(v).toLocaleString('nb-NO') + ' kr';
+let PRIS = null;
 function visPriser(p) {
+  PRIS = p;
   const pm = (p && p.maskiner) || {};
   $('#ptable').innerHTML = MASKINER.map(m => {
     const x = pm[m.id] || {};
     const celle = (v) => v == null ? '<td class="kr ask">Ta kontakt</td>' : '<td class="kr">' + kr(v) + '</td>';
-    return '<tr><td>' + m.navn + '<span>' + m.modell + '</span></td>' + celle(x.dogn) + celle(x.helg) + '</tr>';
+    return '<tr><td>' + m.navn + '<span>' + m.modell + '</span></td>' + celle(x.dogn) + celle(x.helg) + celle(x.uke) + '</tr>';
   }).join('');
   document.querySelectorAll('[data-pris]').forEach(el => {
     const v = (pm[el.dataset.pris] || {}).dogn;
     el.textContent = v == null ? 'Pris på forespørsel' : 'fra ' + kr(v) + '/dag';
   });
-  const noen = Object.values(pm).some(x => x && (x.dogn != null || x.helg != null));
+  const noen = Object.values(pm).some(x => x && (x.dogn != null || x.helg != null || x.uke != null));
   $('#pwrap').hidden = !noen;
   $('#p-veil').textContent = noen ? 'Prisene er veiledende og ' + (p.mva_inkl ? 'inkl.' : 'eks.') + ' mva. Skal du leie lenger, eller trenger du ekstra redskap?' : 'Prislista kommer.';
   if (p && p.levering != null) {
@@ -560,12 +595,55 @@ async function hentPriser() {
   for (const url of ['https://admin.halvorsenogfjetland.no/priser.php', 'priser.json']) {
     try {
       const r = await fetch(url, { cache: 'no-store' });
-      if (r.ok) { const j = await r.json(); if (j && j.maskiner) { visPriser(j); return; } }
+      if (r.ok) { const j = await r.json(); if (j && j.maskiner) { visPriser(j); visUtstyr(); return; } }
     } catch (e) {}
   }
 }
 visPriser(null);
 hentPriser();
+
+// Maskinvindu: priser, hva som følger med og ekstrautstyr; knappen går til kalenderen med maskinen valgt
+const md = $('#md');
+const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function utstyrFor(mId) { return ((PRIS && PRIS.maskiner && PRIS.maskiner[mId]) || {}).utstyr || []; }
+function visMaskin(i) {
+  const m = MASKINER[i], x = (PRIS && PRIS.maskiner && PRIS.maskiner[m.id]) || {}, u = utstyrFor(m.id);
+  $('#md-modell').textContent = m.modell;
+  $('#md-tittel').textContent = m.navn;
+  $('#md-pris').innerHTML = [['DAG', x.dogn], ['HELG', x.helg], ['UKE', x.uke]].map(([t, v]) =>
+    '<div><small>' + t + '</small>' + (v == null ? '<b class="ask">Ta kontakt</b>' : '<b>' + kr(v) + '</b>') + '</div>').join('');
+  const med = u.filter(r => r.med), ekstra = u.filter(r => !r.med);
+  $('#md-med').innerHTML = med.length ? '<h4>FØLGER MED</h4><ul>' + med.map(r => '<li>' + esc(r.navn) + (r.sporet ? '<span>når ledig</span>' : '') + '</li>').join('') + '</ul>' : '';
+  $('#md-ekstra').innerHTML = ekstra.length ? '<h4>EKSTRAUTSTYR</h4><ul>' + ekstra.map(r => '<li>' + esc(r.navn) + '<span>' + (r.dogn == null ? 'pris på forespørsel' : kr(r.dogn) + '/dag') + '</span></li>').join('') + '</ul>' : '';
+  $('#md-fine').textContent = PRIS ? 'Prisene er veiledende og ' + (PRIS.mva_inkl ? 'inkl.' : 'eks.') + ' mva. Kryss av for utstyret du trenger i skjemaet.' : 'Prislista kommer. Ta kontakt for pris.';
+  $('#md-velg').onclick = () => { md.close(); velgMaskin(i); $('#kontakt').scrollIntoView({ behavior: 'smooth' }); };
+  md.showModal();
+}
+$('#md-close').addEventListener('click', () => md.close());
+md.addEventListener('click', e => { if (e.target === md) md.close(); });
+
+// Utstyr i skjemaet for valgt maskin. Sporet utstyr (f.eks. henger) er opptatt hvis alle er ute en av de valgte dagene.
+function utstyrOpptatt(id) {
+  const l = (bookinger._utstyr || {})[id] || [];
+  if (!state.fra || !l.length) return false;
+  for (let k = state.fra; k <= (state.til || state.fra); k = nesteDag(k)) if (l.includes(k)) return true;
+  return false;
+}
+function visUtstyr() {
+  const fs = $('#f-utstyr'), u = utstyrFor(MASKINER[state.m].id);
+  const huket = new Set([...fs.querySelectorAll('input:checked')].map(c => c.value));
+  const valg = u.filter(r => !r.med || r.sporet), fast = u.filter(r => r.med && !r.sporet);
+  fs.hidden = !u.length;
+  if (!u.length) { fs.innerHTML = ''; return; }
+  fs.innerHTML = '<legend>Utstyr</legend>' +
+    (fast.length ? '<p>Følger med: ' + fast.map(r => esc(r.navn)).join(', ') + '</p>' : '') +
+    valg.map(r => {
+      const opptatt = r.sporet && utstyrOpptatt(r.id);
+      const tekst = esc(r.navn) + ' – ' + (r.med ? 'følger med når ledig' : (r.dogn == null ? 'pris på forespørsel' : kr(r.dogn) + '/dag')) + (opptatt ? ' (opptatt de dagene)' : '');
+      return '<label' + (opptatt ? ' class="av"' : '') + '><input type="checkbox" name="utstyr[]" value="' + esc(r.id) + '"' +
+        (opptatt ? ' disabled' : (huket.has(r.id) ? ' checked' : '')) + '>' + tekst + '</label>';
+    }).join('');
+}
 
 // Skjema: maskinvalg
 const fm = $('#f-maskin');
@@ -673,6 +751,7 @@ function render() {
   } else {
     foot.innerHTML = '<p class="muted">Klikk første og siste dag du vil leie.</p>';
   }
+  visUtstyr();
 }
 
 $('#prev').addEventListener('click', () => { state.mo--; if (state.mo < 0) { state.mo = 11; state.y--; } render(); });
@@ -731,7 +810,7 @@ $('#form').addEventListener('submit', async (e) => {
   } catch (err) {
     // Reserve: åpne e-postprogrammet med forespørselen ferdig utfylt
     const body = 'Navn: ' + f.get('navn') + '\nTelefon: ' + (f.get('telefon') || '') + '\nE-post: ' + (f.get('epost') || '') +
-      '\nMaskin: ' + f.get('maskin') + '\nØnsket dato: ' + (f.get('dato') || 'ikke valgt') + (f.get('til') ? ' – ' + f.get('til') : '') + '\n\n' + (f.get('melding') || '');
+      '\nMaskin: ' + f.get('maskin') + '\nUtstyr: ' + ([...document.querySelectorAll('#f-utstyr input:checked')].map(c => c.parentNode.textContent.split(' – ')[0]).join(', ') || '–') + '\nØnsket dato: ' + (f.get('dato') || 'ikke valgt') + (f.get('til') ? ' – ' + f.get('til') : '') + '\n\n' + (f.get('melding') || '');
     location.href = 'mailto:' + KONTAKT.epost + '?subject=' + encodeURIComponent('Leieforespørsel – ' + f.get('maskin')) + '&body=' + encodeURIComponent(body);
     st.textContent = (err.message && err.message !== 'feil' && err.message !== 'Failed to fetch' ? err.message + ' ' : '') + 'Vi åpnet e-postprogrammet ditt med forespørselen – trykk Send der.';
   }
