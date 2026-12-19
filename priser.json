@@ -3,23 +3,213 @@
  "maskiner": {
   "vtgc500": {
    "dogn": 800,
-   "helg": 1600
+   "helg": 1600,
+   "uke": 3500,
+   "utstyr": [
+    {
+     "dogn": null,
+     "id": "r7",
+     "med": true,
+     "navn": "Maskinhenger",
+     "sporet": true
+    }
+   ]
   },
   "vth480z": {
    "dogn": 1000,
-   "helg": 2000
+   "helg": 2000,
+   "uke": 4500,
+   "utstyr": [
+    {
+     "dogn": null,
+     "id": "r6",
+     "med": true,
+     "navn": "Skuffe",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r7",
+     "med": true,
+     "navn": "Maskinhenger",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r15",
+     "med": false,
+     "navn": "Snøfreser",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r16",
+     "med": false,
+     "navn": "Pallegaffel",
+     "sporet": true
+    }
+   ]
   },
   "vtw18": {
    "dogn": 1250,
-   "helg": 2500
+   "helg": 2500,
+   "uke": 5500,
+   "utstyr": [
+    {
+     "dogn": null,
+     "id": "r1",
+     "med": true,
+     "navn": "Grøfteskuffe 20 cm",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r2",
+     "med": true,
+     "navn": "Graveskuffe 60 cm",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r3",
+     "med": true,
+     "navn": "Tiltskuffe 80 cm",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r4",
+     "med": true,
+     "navn": "Tommel",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r5",
+     "med": true,
+     "navn": "Hydraulisk hurtigkobling",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r7",
+     "med": true,
+     "navn": "Maskinhenger",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r8",
+     "med": false,
+     "navn": "Pusseskuffe 100 cm",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r11",
+     "med": false,
+     "navn": "Rippertann",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r13",
+     "med": false,
+     "navn": "Pigghammer",
+     "sporet": true
+    }
+   ]
   },
   "vtw25": {
    "dogn": 1800,
-   "helg": 3600
+   "helg": 3600,
+   "uke": 7500,
+   "utstyr": [
+    {
+     "dogn": null,
+     "id": "r1",
+     "med": true,
+     "navn": "Grøfteskuffe 20 cm",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r2",
+     "med": true,
+     "navn": "Graveskuffe 60 cm",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r3",
+     "med": true,
+     "navn": "Tiltskuffe 80 cm",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r4",
+     "med": true,
+     "navn": "Tommel",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r5",
+     "med": true,
+     "navn": "Hydraulisk hurtigkobling",
+     "sporet": false
+    },
+    {
+     "dogn": null,
+     "id": "r7",
+     "med": true,
+     "navn": "Maskinhenger",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r9",
+     "med": false,
+     "navn": "Pusseskuffe 100 cm",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r10",
+     "med": false,
+     "navn": "Sorteringsskuffe 80 cm",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r12",
+     "med": false,
+     "navn": "Rippertann",
+     "sporet": true
+    },
+    {
+     "dogn": null,
+     "id": "r14",
+     "med": false,
+     "navn": "Pigghammer",
+     "sporet": true
+    }
+   ]
   },
   "vtys50a": {
    "dogn": 800,
-   "helg": 1600
+   "helg": 1600,
+   "uke": 3500,
+   "utstyr": [
+    {
+     "dogn": null,
+     "id": "r7",
+     "med": true,
+     "navn": "Maskinhenger",
+     "sporet": true
+    }
+   ]
   }
  },
  "mva_inkl": true
